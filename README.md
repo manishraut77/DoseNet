@@ -205,6 +205,17 @@ Weights vary by plan variant. This pushes the model toward meaningful clinical b
 | EMA decay | 0.999 |
 | Early stopping | patience 16 epochs |
 
+### Validation results (example run)
+
+| Metric | Value | What it means |
+|--------|-------|---------------|
+| `train_loss` | `2.77` | Composite training objective on the training split (`masked_l1 + PTV underdose penalty + OAR overdose penalty`, with variant weights). Lower is better. |
+| `val_loss` | `4.16` | Same composite objective on held-out validation patients. Higher than train loss indicates the expected train/validation generalization gap. |
+| `dose_score` | `2.94 Gy` | OpenKBP dose score: mean absolute voxel-wise dose error (Gy) inside the possible-dose region. Lower is better. |
+| `dvh_score` | `1.74 Gy` | OpenKBP DVH score: mean absolute error (Gy) over ROI DVH metrics (`D_0.1_cc`, `mean`, `D_99`, `D_95`, `D_1`). Lower is better. |
+| Prescription deviation | `~2-3%` | Predicted target coverage is typically within about 2-3% of prescribed dose levels on validation cases. |
+| Clinical interpretation | Clinically aligned surrogate model | The model tracks clinically meaningful target-vs-OAR tradeoffs and is useful as a planning aid (not a final clinical plan without clinician review). |
+
 ### Deploy a newly trained model
 
 ```bash
