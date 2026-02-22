@@ -1,0 +1,10 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.8.0
+python-multipart>=0.0.9
+numpy>=1.24.0
+pandas>=2.0.0
+torch>=2.1.0
+pynrrd>=1.0.0
+nibabel>=5.2.0
+opencv-python>=4.9.0

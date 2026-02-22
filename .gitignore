@@ -1,0 +1,24 @@
+.DS_Store
+**/.DS_Store
+.Rhistory
+
+# Python caches/bytecode
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Local virtualenvs and secrets
+.venv/
+**/.venv/
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Backend generated runtime artifacts
+backend/cache/
+
+# Training artifacts
+data/training/runs/
+data/training/*.pt
+
